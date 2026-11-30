@@ -1,0 +1,5 @@
+body p mass 1 at (1,0) with velocity (0,1);
+rod radius 1 between origin and p;
+work none;
+observe norm(p)=1 and dot(p,p.velocity)=0;
+bound energy-drift <= 0.01 over 20 steps;

@@ -1,0 +1,72 @@
+{
+  "targets": {
+    "host": {
+      "substeps": 2,
+      "hasAngle": true,
+      "supportsProjection": true,
+      "history": 2
+    }
+  },
+  "radius": 1,
+  "dt": 0.1,
+  "contracts": {
+    "geometry": 0.001,
+    "tangency": 0.001,
+    "drift": 0.01,
+    "steps": 20
+  },
+  "events": [
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 1,
+      "step": 0,
+      "position": [
+        1,
+        0
+      ],
+      "velocity": [
+        0,
+        1
+      ]
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 1,
+      "step": 1,
+      "position": [
+        1,
+        0.1
+      ],
+      "velocity": [
+        0,
+        1
+      ]
+    },
+    {
+      "device": "engine",
+      "kind": "correct-position",
+      "generation": 2,
+      "step": 1,
+      "position": [
+        0.995004,
+        0.099833
+      ]
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 2,
+      "step": 1,
+      "position": [
+        0.995004,
+        0.099833
+      ],
+      "velocity": [
+        -0.099833,
+        0.995004
+      ]
+    }
+  ]
+}
