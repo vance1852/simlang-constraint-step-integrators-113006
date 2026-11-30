@@ -1,0 +1,281 @@
+{
+  "modelId": "double-pendulum",
+  "methodId": "rk4-angle",
+  "substeps": 3,
+  "dt": 0.1,
+  "steps": 40,
+  "tolerance": 1e-10,
+  "stepBudget": 160,
+  "substepBudget": 4,
+  "capabilities": {
+    "maxSubsteps": 4,
+    "hasAngle": true,
+    "supportsProjection": true,
+    "history": 2
+  },
+  "contract": {
+    "geometry": 0.001,
+    "tangency": 0.001,
+    "drift": {
+      "value": 0.02,
+      "steps": 40
+    }
+  },
+  "certified": true,
+  "guaranteeBasis": {
+    "hard": [
+      "geometry 由投影/流形坐标在容差 1e-10 内逐步强制",
+      "tangency 由投影/流形坐标在容差 1e-10 内逐步强制"
+    ],
+    "extrapolated": [
+      "能量漂移按 O(h^4) 引导外推，安全裕量 ×4"
+    ],
+    "measuredOrder": null
+  },
+  "unguardedRange": [],
+  "pilot": {
+    "steps": 20,
+    "evaluations": [
+      {
+        "methodId": "euler-free",
+        "substeps": 1,
+        "order": 1,
+        "measuredOrder": 1,
+        "orderTrusted": true,
+        "geometryBound": 276.856321,
+        "tangencyBound": 619.63636,
+        "driftBound": 38.49444,
+        "worstMargin": 0,
+        "certified": false
+      },
+      {
+        "methodId": "euler-free",
+        "substeps": 2,
+        "order": 1,
+        "measuredOrder": 1,
+        "orderTrusted": true,
+        "geometryBound": 293.41977025,
+        "tangencyBound": 637.90258,
+        "driftBound": 19.24722,
+        "worstMargin": 0,
+        "certified": false
+      },
+      {
+        "methodId": "euler-free",
+        "substeps": 3,
+        "order": 1,
+        "measuredOrder": null,
+        "orderTrusted": true,
+        "geometryBound": 299.047849,
+        "tangencyBound": 643.99132,
+        "driftBound": 12.831479999999999,
+        "worstMargin": 0,
+        "certified": false
+      },
+      {
+        "methodId": "euler-free",
+        "substeps": 4,
+        "order": 1,
+        "measuredOrder": null,
+        "orderTrusted": true,
+        "geometryBound": 301.881937563,
+        "tangencyBound": 647.03569,
+        "driftBound": 9.62361,
+        "worstMargin": 0,
+        "certified": false
+      },
+      {
+        "methodId": "baumgarte",
+        "substeps": 1,
+        "order": 1,
+        "measuredOrder": -457.92,
+        "orderTrusted": false,
+        "geometryBound": 4.25948136098e+21,
+        "tangencyBound": 6.1252309351e+23,
+        "driftBound": 4.38918208212e+25,
+        "worstMargin": 0,
+        "certified": false
+      },
+      {
+        "methodId": "baumgarte",
+        "substeps": 2,
+        "order": 1,
+        "measuredOrder": null,
+        "orderTrusted": true,
+        "geometryBound": 2.02328590537e+152,
+        "tangencyBound": 1.58394441167e+158,
+        "driftBound": 3.1000066434e+163,
+        "worstMargin": 0,
+        "certified": false
+      },
+      {
+        "methodId": "baumgarte",
+        "substeps": 3,
+        "order": 1,
+        "measuredOrder": null,
+        "orderTrusted": true,
+        "geometryBound": null,
+        "tangencyBound": null,
+        "driftBound": null,
+        "worstMargin": null,
+        "certified": false
+      },
+      {
+        "methodId": "baumgarte",
+        "substeps": 4,
+        "order": 1,
+        "measuredOrder": null,
+        "orderTrusted": true,
+        "geometryBound": null,
+        "tangencyBound": null,
+        "driftBound": null,
+        "worstMargin": null,
+        "certified": false
+      },
+      {
+        "methodId": "rattle",
+        "substeps": 1,
+        "order": 2,
+        "measuredOrder": 1.74,
+        "orderTrusted": true,
+        "geometryBound": 2.71780375982e-11,
+        "tangencyBound": 1.7763568394e-15,
+        "driftBound": 13.48908914946,
+        "worstMargin": 0.001,
+        "certified": false
+      },
+      {
+        "methodId": "rattle",
+        "substeps": 2,
+        "order": 2,
+        "measuredOrder": 2.49,
+        "orderTrusted": true,
+        "geometryBound": 6.69353461547e-11,
+        "tangencyBound": 2.22044604925e-15,
+        "driftBound": 4.027196300878,
+        "worstMargin": 0.005,
+        "certified": false
+      },
+      {
+        "methodId": "rattle",
+        "substeps": 3,
+        "order": 2,
+        "measuredOrder": null,
+        "orderTrusted": true,
+        "geometryBound": 7.41002814664e-11,
+        "tangencyBound": 1.11022302463e-15,
+        "driftBound": 1.5246925405199998,
+        "worstMargin": 0.013,
+        "certified": false
+      },
+      {
+        "methodId": "rattle",
+        "substeps": 4,
+        "order": 2,
+        "measuredOrder": null,
+        "orderTrusted": true,
+        "geometryBound": 3.83695297757e-11,
+        "tangencyBound": 1.33226762955e-15,
+        "driftBound": 0.7179162548200004,
+        "worstMargin": 0.028,
+        "certified": false
+      },
+      {
+        "methodId": "sequential-correction",
+        "substeps": 1,
+        "order": 1,
+        "measuredOrder": 0.43,
+        "orderTrusted": true,
+        "geometryBound": 9.02333763264e-11,
+        "tangencyBound": 9.69425095754e-11,
+        "driftBound": 40.6148439872,
+        "worstMargin": 0,
+        "certified": false
+      },
+      {
+        "methodId": "sequential-correction",
+        "substeps": 2,
+        "order": 1,
+        "measuredOrder": 0.58,
+        "orderTrusted": true,
+        "geometryBound": 9.8097530099e-11,
+        "tangencyBound": 9.43991551594e-11,
+        "driftBound": 30.1585227766,
+        "worstMargin": 0.001,
+        "certified": false
+      },
+      {
+        "methodId": "sequential-correction",
+        "substeps": 3,
+        "order": 1,
+        "measuredOrder": null,
+        "orderTrusted": true,
+        "geometryBound": 9.2848173594e-11,
+        "tangencyBound": 9.58186446853e-11,
+        "driftBound": 24.13566090406,
+        "worstMargin": 0.001,
+        "certified": false
+      },
+      {
+        "methodId": "sequential-correction",
+        "substeps": 4,
+        "order": 1,
+        "measuredOrder": null,
+        "orderTrusted": true,
+        "geometryBound": 9.84547998684e-11,
+        "tangencyBound": 9.84418328104e-11,
+        "driftBound": 20.1125305891,
+        "worstMargin": 0.001,
+        "certified": false
+      },
+      {
+        "methodId": "rk4-angle",
+        "substeps": 1,
+        "order": 4,
+        "measuredOrder": 4.66,
+        "orderTrusted": true,
+        "geometryBound": 4.4408920985e-16,
+        "tangencyBound": 1.7763568394e-15,
+        "driftBound": 0.59829427776,
+        "worstMargin": 0.033,
+        "certified": false
+      },
+      {
+        "methodId": "rk4-angle",
+        "substeps": 2,
+        "order": 4,
+        "measuredOrder": 4.54,
+        "orderTrusted": true,
+        "geometryBound": 3.33066907388e-16,
+        "tangencyBound": 8.881784197e-16,
+        "driftBound": 0.02367371871999957,
+        "worstMargin": 0.845,
+        "certified": false
+      },
+      {
+        "methodId": "rk4-angle",
+        "substeps": 3,
+        "order": 4,
+        "measuredOrder": null,
+        "orderTrusted": true,
+        "geometryBound": 4.4408920985e-16,
+        "tangencyBound": 8.881784197e-16,
+        "driftBound": 0.004090550019999917,
+        "worstMargin": 4.889,
+        "certified": true
+      },
+      {
+        "methodId": "rk4-angle",
+        "substeps": 4,
+        "order": 4,
+        "measuredOrder": null,
+        "orderTrusted": true,
+        "geometryBound": 2.22044604925e-16,
+        "tangencyBound": 1.7763568394e-15,
+        "driftBound": 0.0010157789000002637,
+        "worstMargin": 19.689,
+        "certified": true
+      }
+    ]
+  }
+}

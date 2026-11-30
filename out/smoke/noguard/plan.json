@@ -1,0 +1,67 @@
+{
+  "modelId": "pendulum",
+  "methodId": "euler-free",
+  "substeps": 1,
+  "dt": 0.1,
+  "steps": 20,
+  "tolerance": 1e-10,
+  "stepBudget": 20,
+  "substepBudget": 1,
+  "capabilities": {
+    "maxSubsteps": 4,
+    "hasAngle": false,
+    "supportsProjection": false,
+    "history": 2
+  },
+  "contract": {
+    "geometry": 0.001,
+    "tangency": 0.001,
+    "drift": {
+      "value": 0.01,
+      "steps": 20
+    },
+    "phaseError": 0.005
+  },
+  "certified": false,
+  "guaranteeBasis": null,
+  "unguardedRange": [
+    {
+      "fromStep": 0,
+      "toStep": 1,
+      "reason": "步预算内没有过程同时满足几何、切向、长期能量漂移契约；最接近的过程 euler-free（1 子步）最小裕量仅 0.001（要求 ≥ 4）",
+      "bestEffort": {
+        "methodId": "euler-free",
+        "substeps": 1
+      }
+    }
+  ],
+  "pilot": {
+    "steps": 10,
+    "evaluations": [
+      {
+        "methodId": "euler-free",
+        "substeps": 1,
+        "order": 1,
+        "measuredOrder": null,
+        "orderTrusted": true,
+        "geometryBound": 1,
+        "tangencyBound": 2,
+        "driftBound": 0,
+        "worstMargin": 0.001,
+        "certified": false
+      },
+      {
+        "methodId": "baumgarte",
+        "substeps": 1,
+        "order": 1,
+        "measuredOrder": null,
+        "orderTrusted": true,
+        "geometryBound": 4.53272261589,
+        "tangencyBound": 108.848603246,
+        "driftBound": 158063.6361188,
+        "worstMargin": 0,
+        "certified": false
+      }
+    ]
+  }
+}

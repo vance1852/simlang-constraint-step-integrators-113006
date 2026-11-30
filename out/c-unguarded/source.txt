@@ -1,0 +1,14 @@
+# 双摆：两条杆构成耦合约束系统。逐条独立校正无法同时满足两条杆，
+# 必须用全局耦合 KKT 求解；同时提供受约束角度坐标路线。
+model double-pendulum;
+anchor pivot at (0, 0);
+body a mass 1 at (1, 0) with velocity (0, 1);
+body b mass 1 at (2, 0) with velocity (0, 2);
+rod radius 1 between pivot and a;
+rod radius 1 between a and b;
+angle-coord a b;
+gravity 9.81;
+work none;
+bound geometry <= 0.001;
+bound tangency <= 0.001;
+bound energy-drift <= 0.02 over 40 steps;

@@ -1,0 +1,183 @@
+{
+  "driftDemo": {
+    "method": "euler-free",
+    "rodLength": [
+      1,
+      1.004987562112089,
+      1.019803902718557,
+      1.044030650891055,
+      1.077032961426901,
+      1.118033988749895,
+      1.16619037896906,
+      1.2206555615733703,
+      1.2806248474865698,
+      1.3453624047073711,
+      1.4142135623730951,
+      1.4866068747318506,
+      1.562049935181331,
+      1.6401219466856725,
+      1.7204650534085253,
+      1.8027756377319948,
+      1.8867962264113207,
+      1.9723082923316018,
+      2.0591260281974004,
+      2.1470910553583886,
+      2.23606797749979
+    ],
+    "note": "显式欧拉不校正约束，杆长单调变长"
+  },
+  "compiledPlan": {
+    "methodId": "rattle",
+    "substeps": 1,
+    "certified": true
+  },
+  "crossRoute": {
+    "world": "rattle",
+    "manifold": "rk4-angle",
+    "finalPositionDelta": 0.007089923686966467,
+    "energyDelta": 0.0004918965070000447
+  },
+  "lossAndRecovery": {
+    "lostFrames": [
+      {
+        "step": 4,
+        "generation": 5
+      },
+      {
+        "step": 10,
+        "generation": 11
+      },
+      {
+        "step": 14,
+        "generation": 15
+      },
+      {
+        "step": 18,
+        "generation": 19
+      }
+    ],
+    "gapSteps": [
+      4,
+      10,
+      14,
+      18
+    ],
+    "resume": {
+      "resumed": true,
+      "fromStep": 0,
+      "fromGeneration": 1,
+      "state": {
+        "generation": 1,
+        "step": 0,
+        "t": 0,
+        "position": [
+          1,
+          0
+        ],
+        "velocity": [
+          0,
+          1
+        ],
+        "generalized": {
+          "theta": [
+            0
+          ],
+          "omega": [
+            1
+          ]
+        }
+      },
+      "note": "从可信配对检查点继续；缺失段由确定性重放补齐，未使用渲染位置反推速度"
+    },
+    "mergedFrameCount": 21,
+    "allPaired": true
+  },
+  "reproducible": {
+    "identical": true,
+    "fingerprint": "4ac74e9cd973d123bfad229d0f585e6556d8f7a2899feca7b4ad469365adab46"
+  },
+  "summaries": {
+    "euler": {
+      "steps": 20,
+      "maxGeometryResidual": 4,
+      "maxTangencyResidual": 4,
+      "maxEnergyDrift": 0,
+      "maxEnergyWorkImbalance": 0,
+      "finalPosition": [
+        1,
+        2
+      ],
+      "finalVelocity": [
+        0,
+        1
+      ],
+      "contract": null,
+      "satisfied": null,
+      "runtimeViolations": []
+    },
+    "certified": {
+      "steps": 20,
+      "maxGeometryResidual": 2.22044604925e-16,
+      "maxTangencyResidual": 2.22044604925e-16,
+      "maxEnergyDrift": 0.0004918965080000226,
+      "maxEnergyWorkImbalance": 0.000491896507758,
+      "finalPosition": [
+        -0.409689568459,
+        0.912225003766
+      ],
+      "finalVelocity": [
+        -0.911776173056,
+        -0.409487994002
+      ],
+      "contract": {
+        "geometry": 0.001,
+        "tangency": 0.001,
+        "drift": {
+          "value": 0.01,
+          "steps": 20
+        },
+        "phaseError": 0.005
+      },
+      "satisfied": {
+        "geometry": true,
+        "tangency": true,
+        "drift": true,
+        "phaseError": null,
+        "all": true
+      },
+      "runtimeViolations": []
+    },
+    "angle": {
+      "steps": 20,
+      "maxGeometryResidual": 2.22044604925e-16,
+      "maxTangencyResidual": 1.11022302463e-16,
+      "maxEnergyDrift": 4.0000225354219765e-12,
+      "maxEnergyWorkImbalance": 3.96505051015e-12,
+      "finalPosition": [
+        -0.416146836546,
+        0.909297426826
+      ],
+      "finalVelocity": [
+        -0.909297426826,
+        -0.416146836545
+      ],
+      "contract": {
+        "geometry": 0.001,
+        "tangency": 0.001,
+        "drift": {
+          "value": 0.01,
+          "steps": 20
+        },
+        "phaseError": 0.005
+      },
+      "satisfied": {
+        "geometry": true,
+        "tangency": true,
+        "drift": true,
+        "phaseError": null,
+        "all": true
+      },
+      "runtimeViolations": []
+    }
+  }
+}

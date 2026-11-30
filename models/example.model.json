@@ -1,0 +1,22 @@
+{
+  "id": "json-pendulum",
+  "gravity": 0,
+  "work": { "kind": "none" },
+  "anchors": [{ "name": "origin", "pos": [0, 0] }],
+  "bodies": [
+    { "name": "p", "mass": 1, "q0": [1, 0], "v0": [0, 1] }
+  ],
+  "constraints": [
+    { "type": "rod", "radius": 1, "a": "origin", "b": "p" }
+  ],
+  "observes": [
+    { "kind": "norm", "target": "p", "value": 1 },
+    { "kind": "dot", "a": "p", "b": "p.velocity", "value": 0 }
+  ],
+  "bounds": {
+    "geometry": 0.001,
+    "tangency": 0.001,
+    "drift": { "value": 0.01, "steps": 20 },
+    "phaseError": 0.005
+  }
+}

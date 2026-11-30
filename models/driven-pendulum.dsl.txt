@@ -1,0 +1,13 @@
+# 受侧向周期力驱动的单摆：演示外功账本与能量-外功平衡。
+# 外功率 F·v 由执行器按步梯形积分，能量平衡量 E - W_ext - E0 应保持有界。
+model driven-pendulum;
+anchor origin at (0, 0);
+body p mass 1 at (1, 0) with velocity (0, 0);
+rod radius 1 between origin and p;
+angle-coord p;
+gravity 1;
+force drive on p vector (0.2, 0);
+work external;
+bound geometry <= 0.001;
+bound tangency <= 0.001;
+bound energy-drift <= 0.05 over 40 steps;

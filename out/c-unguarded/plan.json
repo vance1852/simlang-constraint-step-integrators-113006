@@ -1,0 +1,97 @@
+{
+  "modelId": "double-pendulum",
+  "methodId": "euler-free",
+  "substeps": 1,
+  "dt": 0.1,
+  "steps": 40,
+  "tolerance": 1e-10,
+  "stepBudget": 40,
+  "substepBudget": 1,
+  "capabilities": {
+    "maxSubsteps": 1,
+    "hasAngle": true,
+    "supportsProjection": true,
+    "history": 2
+  },
+  "contract": {
+    "geometry": 0.001,
+    "tangency": 0.001,
+    "drift": {
+      "value": 0.02,
+      "steps": 40
+    }
+  },
+  "certified": false,
+  "guaranteeBasis": null,
+  "unguardedRange": [
+    {
+      "fromStep": 0,
+      "toStep": 40,
+      "reason": "步预算内没有过程同时满足几何、切向、长期能量漂移契约；最接近的过程 rk4-angle（1 子步）最小裕量仅 0.251（要求 ≥ 4）",
+      "bestEffort": {
+        "methodId": "rk4-angle",
+        "substeps": 1
+      }
+    }
+  ],
+  "pilot": {
+    "steps": 8,
+    "evaluations": [
+      {
+        "methodId": "euler-free",
+        "substeps": 1,
+        "order": 1,
+        "measuredOrder": null,
+        "geometryBound": 3.79003024,
+        "tangencyBound": 26.6633728,
+        "driftBound": 38.49444,
+        "worstMargin": 0,
+        "certified": false
+      },
+      {
+        "methodId": "baumgarte",
+        "substeps": 1,
+        "order": 1,
+        "measuredOrder": null,
+        "geometryBound": 38.8838370244,
+        "tangencyBound": 2556.77882818,
+        "driftBound": 83739.589307,
+        "worstMargin": 0,
+        "certified": false
+      },
+      {
+        "methodId": "rattle",
+        "substeps": 1,
+        "order": 2,
+        "measuredOrder": null,
+        "geometryBound": 2.71780375982e-11,
+        "tangencyBound": 1.7763568394e-15,
+        "driftBound": 1.2967587595000007,
+        "worstMargin": 0.015,
+        "certified": false
+      },
+      {
+        "methodId": "sequential-correction",
+        "substeps": 1,
+        "order": 1,
+        "measuredOrder": null,
+        "geometryBound": 8.88928930465e-11,
+        "tangencyBound": 9.69425095754e-11,
+        "driftBound": 29.280284019699998,
+        "worstMargin": 0.001,
+        "certified": false
+      },
+      {
+        "methodId": "rk4-angle",
+        "substeps": 1,
+        "order": 4,
+        "measuredOrder": null,
+        "geometryBound": 3.33066907388e-16,
+        "tangencyBound": 1.7763568394e-15,
+        "driftBound": 0.07957379645000096,
+        "worstMargin": 0.251,
+        "certified": false
+      }
+    ]
+  }
+}

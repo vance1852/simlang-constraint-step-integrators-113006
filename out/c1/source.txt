@@ -1,0 +1,14 @@
+# 单摆（研究台基准模型）：一球一杆，原点铰接，初始切向单位速度。
+# 与 fixtures/program.txt 同源义，补充角度坐标路线声明。
+model pendulum;
+body p mass 1 at (1, 0) with velocity (0, 1);
+anchor origin at (0, 0);
+rod radius 1 between origin and p;
+angle-coord p;
+gravity 0;
+work none;
+observe norm(p)=1 and dot(p,p.velocity)=0;
+bound geometry <= 0.001;
+bound tangency <= 0.001;
+bound energy-drift <= 0.01 over 20 steps;
+bound phase-error <= 0.005;

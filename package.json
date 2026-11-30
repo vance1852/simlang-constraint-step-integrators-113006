@@ -1,0 +1,16 @@
+{
+  "name": "constrained-motion-workbench",
+  "version": "1.0.0",
+  "description": "多体运动约束语言的有界积分、目标编译与可复验本地执行",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node src/cli.mjs demo",
+    "compile": "node src/cli.mjs compile models/pendulum.dsl.txt",
+    "run": "node src/cli.mjs run models/pendulum.dsl.txt"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,87 @@
+{
+  "modelId": "pendulum",
+  "methodId": "euler-free",
+  "substeps": 1,
+  "dt": 0.1,
+  "steps": 20,
+  "tolerance": 1e-10,
+  "stepBudget": 20,
+  "substepBudget": 1,
+  "capabilities": {
+    "maxSubsteps": 4,
+    "hasAngle": false,
+    "supportsProjection": true,
+    "history": 2
+  },
+  "contract": {
+    "geometry": 0.001,
+    "tangency": 0.001,
+    "drift": {
+      "value": 0.01,
+      "steps": 20
+    },
+    "phaseError": 0.005
+  },
+  "certified": false,
+  "guaranteeBasis": null,
+  "unguardedRange": [
+    {
+      "fromStep": 0,
+      "toStep": 20,
+      "reason": "步预算内没有过程同时满足几何、切向、长期能量漂移契约；最接近的过程 rattle（1 子步）最小裕量仅 0.108（要求 ≥ 4）",
+      "bestEffort": {
+        "methodId": "rattle",
+        "substeps": 1
+      }
+    }
+  ],
+  "pilot": {
+    "steps": 8,
+    "evaluations": [
+      {
+        "methodId": "euler-free",
+        "substeps": 1,
+        "order": 1,
+        "measuredOrder": null,
+        "geometryBound": 0.64,
+        "tangencyBound": 1.6,
+        "driftBound": 0,
+        "worstMargin": 0.001,
+        "certified": false
+      },
+      {
+        "methodId": "baumgarte",
+        "substeps": 1,
+        "order": 1,
+        "measuredOrder": null,
+        "geometryBound": 0.724821360416,
+        "tangencyBound": 34.4671626964,
+        "driftBound": 216.00534175675,
+        "worstMargin": 0,
+        "certified": false
+      },
+      {
+        "methodId": "rattle",
+        "substeps": 1,
+        "order": 2,
+        "measuredOrder": null,
+        "geometryBound": 2.22044604925e-16,
+        "tangencyBound": 2.22044604925e-16,
+        "driftBound": 0.09259259259250002,
+        "worstMargin": 0.108,
+        "certified": false
+      },
+      {
+        "methodId": "sequential-correction",
+        "substeps": 1,
+        "order": 1,
+        "measuredOrder": null,
+        "geometryBound": 2.22044604925e-16,
+        "tangencyBound": 1.11022302463e-16,
+        "driftBound": 0.09259259259250002,
+        "worstMargin": 0.108,
+        "certified": false
+      }
+    ]
+  }
+}

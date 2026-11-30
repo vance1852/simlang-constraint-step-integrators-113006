@@ -1,0 +1,2800 @@
+{
+  "modelId": "double-pendulum",
+  "method": {
+    "id": "rk4-angle",
+    "label": "受约束坐标 RK4（角度广义坐标，流形内推进）"
+  },
+  "plan": {
+    "modelId": "double-pendulum",
+    "methodId": "rk4-angle",
+    "substeps": 3,
+    "dt": 0.1,
+    "steps": 40,
+    "tolerance": 1e-10,
+    "stepBudget": 160,
+    "substepBudget": 4,
+    "capabilities": {
+      "maxSubsteps": 4,
+      "hasAngle": true,
+      "supportsProjection": true,
+      "history": 2
+    },
+    "contract": {
+      "geometry": 0.001,
+      "tangency": 0.001,
+      "drift": {
+        "value": 0.02,
+        "steps": 40
+      }
+    },
+    "certified": true,
+    "guaranteeBasis": {
+      "hard": [
+        "geometry 由投影/流形坐标在容差 1e-10 内逐步强制",
+        "tangency 由投影/流形坐标在容差 1e-10 内逐步强制"
+      ],
+      "extrapolated": [
+        "能量漂移按 O(h^4) 引导外推，安全裕量 ×4"
+      ],
+      "measuredOrder": null
+    },
+    "unguardedRange": [],
+    "pilot": {
+      "steps": 8,
+      "evaluations": [
+        {
+          "methodId": "euler-free",
+          "substeps": 1,
+          "order": 1,
+          "measuredOrder": 1,
+          "geometryBound": 3.79003024,
+          "tangencyBound": 26.6633728,
+          "driftBound": 38.49444,
+          "worstMargin": 0,
+          "certified": false
+        },
+        {
+          "methodId": "euler-free",
+          "substeps": 2,
+          "order": 1,
+          "measuredOrder": 1,
+          "geometryBound": 4.592449,
+          "tangencyBound": 29.350528,
+          "driftBound": 19.24722,
+          "worstMargin": 0,
+          "certified": false
+        },
+        {
+          "methodId": "euler-free",
+          "substeps": 3,
+          "order": 1,
+          "measuredOrder": null,
+          "geometryBound": 4.87703056,
+          "tangencyBound": 30.2462464,
+          "driftBound": 12.831480000000003,
+          "worstMargin": 0,
+          "certified": false
+        },
+        {
+          "methodId": "euler-free",
+          "substeps": 4,
+          "order": 1,
+          "measuredOrder": null,
+          "geometryBound": 5.02252921,
+          "tangencyBound": 30.6941056,
+          "driftBound": 9.62361,
+          "worstMargin": 0,
+          "certified": false
+        },
+        {
+          "methodId": "baumgarte",
+          "substeps": 1,
+          "order": 1,
+          "measuredOrder": -25.43,
+          "geometryBound": 38.8838370244,
+          "tangencyBound": 2556.77882818,
+          "driftBound": 83739.589307,
+          "worstMargin": 0,
+          "certified": false
+        },
+        {
+          "methodId": "baumgarte",
+          "substeps": 2,
+          "order": 1,
+          "measuredOrder": -516.53,
+          "geometryBound": 50026368.7753,
+          "tangencyBound": 19170831719.8,
+          "driftBound": 3773422958802.5,
+          "worstMargin": 0,
+          "certified": false
+        },
+        {
+          "methodId": "baumgarte",
+          "substeps": 3,
+          "order": 1,
+          "measuredOrder": null,
+          "geometryBound": 5.57394710346e+21,
+          "tangencyBound": 2.45644589508e+24,
+          "driftBound": 1.814606172515e+27,
+          "worstMargin": 0,
+          "certified": false
+        },
+        {
+          "methodId": "baumgarte",
+          "substeps": 4,
+          "order": 1,
+          "measuredOrder": null,
+          "geometryBound": 1.57518364212e+148,
+          "tangencyBound": 1.71837000756e+158,
+          "driftBound": 1.17160763193e+168,
+          "worstMargin": 0,
+          "certified": false
+        },
+        {
+          "methodId": "rattle",
+          "substeps": 1,
+          "order": 2,
+          "measuredOrder": 1.53,
+          "geometryBound": 2.71780375982e-11,
+          "tangencyBound": 1.7763568394e-15,
+          "driftBound": 1.2967587595000007,
+          "worstMargin": 0.015,
+          "certified": false
+        },
+        {
+          "methodId": "rattle",
+          "substeps": 2,
+          "order": 2,
+          "measuredOrder": 1.79,
+          "geometryBound": 1.20881082921e-12,
+          "tangencyBound": 1.7763568394e-15,
+          "driftBound": 0.44879881865000026,
+          "worstMargin": 0.045,
+          "certified": false
+        },
+        {
+          "methodId": "rattle",
+          "substeps": 3,
+          "order": 2,
+          "measuredOrder": null,
+          "geometryBound": 7.78577202709e-12,
+          "tangencyBound": 8.881784197e-16,
+          "driftBound": 0.22060764159999913,
+          "worstMargin": 0.091,
+          "certified": false
+        },
+        {
+          "methodId": "rattle",
+          "substeps": 4,
+          "order": 2,
+          "measuredOrder": null,
+          "geometryBound": 3.83695297757e-11,
+          "tangencyBound": 8.881784197e-16,
+          "driftBound": 0.13020614795000052,
+          "worstMargin": 0.154,
+          "certified": false
+        },
+        {
+          "methodId": "sequential-correction",
+          "substeps": 1,
+          "order": 1,
+          "measuredOrder": 0.69,
+          "geometryBound": 8.88928930465e-11,
+          "tangencyBound": 9.69425095754e-11,
+          "driftBound": 29.280284019699998,
+          "worstMargin": 0.001,
+          "certified": false
+        },
+        {
+          "methodId": "sequential-correction",
+          "substeps": 2,
+          "order": 1,
+          "measuredOrder": 0.82,
+          "geometryBound": 9.8097530099e-11,
+          "tangencyBound": 8.77631300966e-11,
+          "driftBound": 18.2018027662,
+          "worstMargin": 0.001,
+          "certified": false
+        },
+        {
+          "methodId": "sequential-correction",
+          "substeps": 3,
+          "order": 1,
+          "measuredOrder": null,
+          "geometryBound": 7.40632000173e-11,
+          "tangencyBound": 9.39147093426e-11,
+          "driftBound": 13.158501121025,
+          "worstMargin": 0.002,
+          "certified": false
+        },
+        {
+          "methodId": "sequential-correction",
+          "substeps": 4,
+          "order": 1,
+          "measuredOrder": null,
+          "geometryBound": 9.30266974564e-11,
+          "tangencyBound": 9.84418328104e-11,
+          "driftBound": 10.29559102126,
+          "worstMargin": 0.002,
+          "certified": false
+        },
+        {
+          "methodId": "rk4-angle",
+          "substeps": 1,
+          "order": 4,
+          "measuredOrder": 3.77,
+          "geometryBound": 3.33066907388e-16,
+          "tangencyBound": 1.7763568394e-15,
+          "driftBound": 0.07957379645000096,
+          "worstMargin": 0.251,
+          "certified": false
+        },
+        {
+          "methodId": "rk4-angle",
+          "substeps": 2,
+          "order": 4,
+          "measuredOrder": 3.89,
+          "geometryBound": 3.33066907388e-16,
+          "tangencyBound": 8.881784197e-16,
+          "driftBound": 0.005832469300000032,
+          "worstMargin": 3.429,
+          "certified": false
+        },
+        {
+          "methodId": "rk4-angle",
+          "substeps": 3,
+          "order": 4,
+          "measuredOrder": null,
+          "geometryBound": 2.22044604925e-16,
+          "tangencyBound": 8.881784197e-16,
+          "driftBound": 0.001211836399999111,
+          "worstMargin": 16.504,
+          "certified": true
+        },
+        {
+          "methodId": "rk4-angle",
+          "substeps": 4,
+          "order": 4,
+          "measuredOrder": null,
+          "geometryBound": 2.22044604925e-16,
+          "tangencyBound": 8.881784197e-16,
+          "driftBound": 0.00039304454999999905,
+          "worstMargin": 50.885,
+          "certified": true
+        }
+      ]
+    }
+  },
+  "frames": [
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 1,
+      "step": 0,
+      "t": 0,
+      "position": [
+        1,
+        0,
+        2,
+        0
+      ],
+      "velocity": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "geometryResidual": 0,
+      "tangencyResidual": 0,
+      "energy": 2.5,
+      "externalWork": 0,
+      "energyBalance": 0
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 2,
+      "step": 1,
+      "t": 0.1,
+      "position": [
+        0.99869957565,
+        0.0509819340297,
+        1.9937063011,
+        0.150789831056
+      ],
+      "velocity": [
+        -0.00105765335594,
+        0.0207186717778,
+        -0.10081350311,
+        1.0152065266
+      ],
+      "geometryResidual": 0,
+      "tangencyResidual": 2.77555756156e-17,
+      "energy": 2.50000003351,
+      "externalWork": 0,
+      "energyBalance": 3.35147514186e-8
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 3,
+      "step": 2,
+      "t": 0.2,
+      "position": [
+        0.999990172803,
+        0.00443331673677,
+        1.98012556519,
+        0.202762872269
+      ],
+      "velocity": [
+        0.00420060701035,
+        -0.947499576405,
+        -0.191460428047,
+        0.0194481125351
+      ],
+      "geometryResidual": 1.11022302463e-16,
+      "tangencyResidual": 1.90819582357e-17,
+      "energy": 2.49999882263,
+      "externalWork": 0,
+      "energyBalance": -0.00000117736944638
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 4,
+      "step": 3,
+      "t": 0.3,
+      "position": [
+        0.990798189078,
+        -0.13534751021,
+        1.94843589585,
+        0.152628222386
+      ],
+      "velocity": [
+        -0.247869501125,
+        -1.81450440028,
+        -0.481725994253,
+        -1.03683541486
+      ],
+      "geometryResidual": 0,
+      "tangencyResidual": 0,
+      "energy": 2.50000034608,
+      "externalWork": 0,
+      "energyBalance": 3.4608448285e-7
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 5,
+      "step": 4,
+      "t": 0.4,
+      "position": [
+        0.937590295173,
+        -0.347741913489,
+        1.87790143732,
+        -0.00742594861471
+      ],
+      "velocity": [
+        -0.876243807947,
+        -2.36255009439,
+        -0.94442579536,
+        -2.17415963059
+      ],
+      "geometryResidual": 2.22044604925e-16,
+      "tangencyResidual": 2.22044604925e-16,
+      "energy": 2.4999814436,
+      "externalWork": 0,
+      "energyBalance": -0.0000185563956481
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 6,
+      "step": 5,
+      "t": 0.5,
+      "position": [
+        0.806701328929,
+        -0.590959360619,
+        1.75810626078,
+        -0.28301674317
+      ],
+      "velocity": [
+        -1.76118629331,
+        -2.4041438684,
+        -1.4592106924,
+        -3.33711338843
+      ],
+      "geometryResidual": 0,
+      "tangencyResidual": 4.4408920985e-16,
+      "energy": 2.49994767769,
+      "externalWork": 0,
+      "energyBalance": -0.0000523223052316
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 7,
+      "step": 6,
+      "t": 0.6,
+      "position": [
+        0.590144182578,
+        -0.807297865579,
+        1.58123837492,
+        -0.674135175958
+      ],
+      "velocity": [
+        -2.4873575189,
+        -1.81828744056,
+        -2.13026991562,
+        -4.47599472159
+      ],
+      "geometryResidual": 1.11022302463e-16,
+      "tangencyResidual": 0,
+      "energy": 2.4999895147,
+      "externalWork": 0,
+      "energyBalance": -0.0000104853022194
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 8,
+      "step": 7,
+      "t": 0.7,
+      "position": [
+        0.339975016347,
+        -0.940434467818,
+        1.31290235813,
+        -1.17154566966
+      ],
+      "velocity": [
+        -2.29860034057,
+        -0.830963469652,
+        -3.38111077887,
+        -5.38809438664
+      ],
+      "geometryResidual": 2.22044604925e-16,
+      "tangencyResidual": 4.4408920985e-16,
+      "energy": 2.50024236728,
+      "externalWork": 0,
+      "energyBalance": 0.000242367276908
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 9,
+      "step": 8,
+      "t": 0.8,
+      "position": [
+        0.179048630118,
+        -0.98384022486,
+        0.867248750749,
+        -1.70936113701
+      ],
+      "velocity": [
+        -0.694186344269,
+        -0.126334653582,
+        -5.75257558074,
+        -4.92452037705
+      ],
+      "geometryResidual": 1.11022302463e-16,
+      "tangencyResidual": 8.881784197e-16,
+      "energy": 2.50013558075,
+      "externalWork": 0,
+      "energyBalance": 0.000135580751742
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 10,
+      "step": 9,
+      "t": 0.9,
+      "position": [
+        0.189092299744,
+        -0.981959317985,
+        0.154013700511,
+        -1.98134387454
+      ],
+      "velocity": [
+        0.172855999436,
+        0.0332862450199,
+        -7.93758926776,
+        0.317964507527
+      ],
+      "geometryResidual": 1.11022302463e-16,
+      "tangencyResidual": 2.22044604925e-16,
+      "energy": 2.49870167254,
+      "externalWork": 0,
+      "energyBalance": -0.00129832745521
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 11,
+      "step": 10,
+      "t": 1,
+      "position": [
+        0.0892302503357,
+        -0.996011025253,
+        -0.575024167928,
+        -1.74351759233
+      ],
+      "velocity": [
+        -2.18719685389,
+        -0.195945745436,
+        -6.41978350528,
+        3.56524446709
+      ],
+      "geometryResidual": 0,
+      "tangencyResidual": 5.55111512313e-17,
+      "energy": 2.49863085035,
+      "externalWork": 0,
+      "energyBalance": -0.00136914965237
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 12,
+      "step": 11,
+      "t": 1.1,
+      "position": [
+        -0.212976078672,
+        -0.977057413827,
+        -1.13384830837,
+        -1.36692192435
+      ],
+      "velocity": [
+        -3.60571891499,
+        0.785963920281,
+        -4.84884143474,
+        3.72225839088
+      ],
+      "geometryResidual": 0,
+      "tangencyResidual": 4.4408920985e-16,
+      "energy": 2.49827217527,
+      "externalWork": 0,
+      "energyBalance": -0.00172782472521
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 13,
+      "step": 12,
+      "t": 1.2,
+      "position": [
+        -0.579536603649,
+        -0.8149462099,
+        -1.55752045153,
+        -1.02362681103
+      ],
+      "velocity": [
+        -3.48967802165,
+        2.48163145484,
+        -3.62179529835,
+        3.10080047168
+      ],
+      "geometryResidual": 0,
+      "tangencyResidual": 2.22044604925e-16,
+      "energy": 2.49795472499,
+      "externalWork": 0,
+      "energyBalance": -0.00204527500613
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 14,
+      "step": 13,
+      "t": 1.3,
+      "position": [
+        -0.871402038015,
+        -0.490569554848,
+        -1.83841550067,
+        -0.745294824583
+      ],
+      "velocity": [
+        -2.1704978662,
+        3.85547012736,
+        -1.81915856944,
+        2.52168086382
+      ],
+      "geometryResidual": 2.22044604925e-16,
+      "tangencyResidual": 4.4408920985e-16,
+      "energy": 2.4981320227,
+      "externalWork": 0,
+      "energyBalance": -0.00186797729857
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 15,
+      "step": 14,
+      "t": 1.4,
+      "position": [
+        -0.994232070992,
+        -0.107250123597,
+        -1.91061471778,
+        -0.50755356434
+      ],
+      "velocity": [
+        -0.373279101781,
+        3.460378804,
+        0.169776332419,
+        2.21720543727
+      ],
+      "geometryResidual": 0,
+      "tangencyResidual": 0,
+      "energy": 2.49796717589,
+      "externalWork": 0,
+      "energyBalance": -0.00203282411014
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 16,
+      "step": 15,
+      "t": 1.5,
+      "position": [
+        -0.984747389156,
+        0.173990170845,
+        -1.85589894758,
+        -0.317024047128
+      ],
+      "velocity": [
+        0.385559607346,
+        2.18218543527,
+        0.757344498828,
+        1.52256912324
+      ],
+      "geometryResidual": 1.11022302463e-16,
+      "tangencyResidual": 2.22044604925e-16,
+      "energy": 2.49802612848,
+      "externalWork": 0,
+      "energyBalance": -0.00197387151779
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 17,
+      "step": 16,
+      "t": 1.6,
+      "position": [
+        -0.940870851235,
+        0.338765466504,
+        -1.77594625546,
+        -0.211370034307
+      ],
+      "velocity": [
+        0.417782108828,
+        1.16032785874,
+        0.806651082078,
+        0.570046165323
+      ],
+      "geometryResidual": 1.11022302463e-16,
+      "tangencyResidual": 1.11022302463e-16,
+      "energy": 2.49801980437,
+      "externalWork": 0,
+      "energyBalance": -0.00198019562695
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 18,
+      "step": 17,
+      "t": 1.7,
+      "position": [
+        -0.910843762981,
+        0.412751304588,
+        -1.69733507425,
+        -0.204850037136
+      ],
+      "velocity": [
+        0.153121627686,
+        0.337902940597,
+        0.764780626351,
+        -0.441021027681
+      ],
+      "geometryResidual": 4.4408920985e-16,
+      "tangencyResidual": 0,
+      "energy": 2.49801822542,
+      "externalWork": 0,
+      "energyBalance": -0.00198177457661
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 19,
+      "step": 18,
+      "t": 1.8,
+      "position": [
+        -0.913435251489,
+        0.406984079954,
+        -1.62184982493,
+        -0.298812485731
+      ],
+      "velocity": [
+        -0.207194803452,
+        -0.465028109747,
+        0.754391044733,
+        -1.43018076363
+      ],
+      "geometryResidual": 1.11022302463e-16,
+      "tangencyResidual": 4.4408920985e-16,
+      "energy": 2.49801518656,
+      "externalWork": 0,
+      "energyBalance": -0.00198481343901
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 20,
+      "step": 19,
+      "t": 1.9,
+      "position": [
+        -0.949164578057,
+        0.314780246778,
+        -1.54448212121,
+        -0.488710277629
+      ],
+      "velocity": [
+        -0.468931826612,
+        -1.41398160749,
+        0.801427598612,
+        -2.35520895115
+      ],
+      "geometryResidual": 2.22044604925e-16,
+      "tangencyResidual": 4.4408920985e-16,
+      "energy": 2.49801461922,
+      "externalWork": 0,
+      "energyBalance": -0.00198538078188
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 21,
+      "step": 20,
+      "t": 2,
+      "position": [
+        -0.993149975358,
+        0.116846593645,
+        -1.46040103717,
+        -0.767278083784
+      ],
+      "velocity": [
+        -0.302936525739,
+        -2.57484102607,
+        0.884180638771,
+        -3.20222059115
+      ],
+      "geometryResidual": 0,
+      "tangencyResidual": 1.11022302463e-16,
+      "energy": 2.49805156399,
+      "externalWork": 0,
+      "energyBalance": -0.00194843601388
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 22,
+      "step": 21,
+      "t": 2.1,
+      "position": [
+        -0.979382989637,
+        -0.20201227589,
+        -1.36613282932,
+        -1.12419694368
+      ],
+      "velocity": [
+        0.779907223078,
+        -3.78109629433,
+        1.02056224712,
+        -3.88202325096
+      ],
+      "geometryResidual": 1.11022302463e-16,
+      "tangencyResidual": 2.22044604925e-16,
+      "energy": 2.49818569847,
+      "externalWork": 0,
+      "energyBalance": -0.00181430152684
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 23,
+      "step": 22,
+      "t": 2.2,
+      "position": [
+        -0.78193329348,
+        -0.623362113501,
+        -1.24214672981,
+        -1.51117042222
+      ],
+      "velocity": [
+        3.53277625207,
+        -4.43144572004,
+        1.66347612061,
+        -3.46245609854
+      ],
+      "geometryResidual": 1.11022302463e-16,
+      "tangencyResidual": 8.881784197e-16,
+      "energy": 2.49722295212,
+      "externalWork": 0,
+      "energyBalance": -0.00277704788324
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 24,
+      "step": 23,
+      "t": 2.3,
+      "position": [
+        -0.271087946462,
+        -0.962554583015,
+        -0.944183285508,
+        -1.70211030408
+      ],
+      "velocity": [
+        5.84735413541,
+        -1.64681281745,
+        4.49373016159,
+        -0.414832641173
+      ],
+      "geometryResidual": 0,
+      "tangencyResidual": 9.99200722163e-16,
+      "energy": 2.49425732064,
+      "externalWork": 0,
+      "energyBalance": -0.00574267935663
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 25,
+      "step": 24,
+      "t": 2.4,
+      "position": [
+        0.261785681988,
+        -0.965126031514,
+        -0.41077504039,
+        -1.7051679727
+      ],
+      "velocity": [
+        4.59009936906,
+        1.24504184374,
+        5.89566311035,
+        0.0585268044137
+      ],
+      "geometryResidual": 1.11022302463e-16,
+      "tangencyResidual": 1.11022302463e-15,
+      "energy": 2.49512097272,
+      "externalWork": 0,
+      "energyBalance": -0.00487902727817
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 26,
+      "step": 25,
+      "t": 2.5,
+      "position": [
+        0.619206750228,
+        -0.78522799267,
+        0.215413288197,
+        -1.70007816621
+      ],
+      "velocity": [
+        2.48888669779,
+        1.96265983665,
+        6.60945176757,
+        0.143938822892
+      ],
+      "geometryResidual": 0,
+      "tangencyResidual": 1.66533453694e-16,
+      "energy": 2.49522742213,
+      "externalWork": 0,
+      "energyBalance": -0.00477257787048
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 27,
+      "step": 26,
+      "t": 2.6,
+      "position": [
+        0.762559227206,
+        -0.646918406759,
+        0.898824909256,
+        -1.63759073599
+      ],
+      "velocity": [
+        0.431563045868,
+        0.508707712301,
+        6.88597675599,
+        1.39650386901
+      ],
+      "geometryResidual": 2.22044604925e-16,
+      "tangencyResidual": 1.11022302463e-16,
+      "energy": 2.49492987933,
+      "externalWork": 0,
+      "energyBalance": -0.00507012066638
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 28,
+      "step": 27,
+      "t": 2.7,
+      "position": [
+        0.713572966872,
+        -0.700580916775,
+        1.49109560706,
+        -1.32943586348
+      ],
+      "velocity": [
+        -1.16195825242,
+        -1.18350639835,
+        3.95395254379,
+        5.14185764631
+      ],
+      "geometryResidual": 2.22044604925e-16,
+      "tangencyResidual": 2.22044604925e-16,
+      "energy": 2.49717296003,
+      "externalWork": 0,
+      "energyBalance": -0.00282703997445
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 29,
+      "step": 28,
+      "t": 2.8,
+      "position": [
+        0.637204519061,
+        -0.770694752083,
+        1.6366869655,
+        -0.738525834434
+      ],
+      "velocity": [
+        -0.201684954759,
+        -0.166751576096,
+        -0.395748942303,
+        5.86278137711
+      ],
+      "geometryResidual": 1.11022302463e-16,
+      "tangencyResidual": 4.99600361081e-16,
+      "energy": 2.49319885137,
+      "externalWork": 0,
+      "energyBalance": -0.00680114863042
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 30,
+      "step": 29,
+      "t": 2.9,
+      "position": [
+        0.65754741427,
+        -0.753413165525,
+        1.50340511766,
+        -0.220004555163
+      ],
+      "velocity": [
+        0.49351459282,
+        0.430718839625,
+        -2.02382938342,
+        4.42262064442
+      ],
+      "geometryResidual": 0,
+      "tangencyResidual": 8.881784197e-16,
+      "energy": 2.49303921493,
+      "externalWork": 0,
+      "energyBalance": -0.00696078507468
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 31,
+      "step": 30,
+      "t": 3,
+      "position": [
+        0.717193377785,
+        -0.696874205909,
+        1.26292786553,
+        0.141083948704
+      ],
+      "velocity": [
+        0.628598134899,
+        0.646926541139,
+        -2.68498502228,
+        2.8049538805
+      ],
+      "geometryResidual": 1.11022302463e-16,
+      "tangencyResidual": 8.881784197e-16,
+      "energy": 2.49297778004,
+      "externalWork": 0,
+      "energyBalance": -0.007022219958
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 32,
+      "step": 31,
+      "t": 3.1,
+      "position": [
+        0.773323026346,
+        -0.634012221431,
+        0.980501801551,
+        0.344290878382
+      ],
+      "velocity": [
+        0.462768812194,
+        0.564452491999,
+        -2.91538399199,
+        1.27985609295
+      ],
+      "geometryResidual": 1.11022302463e-16,
+      "tangencyResidual": 0,
+      "energy": 2.49296213904,
+      "externalWork": 0,
+      "energyBalance": -0.00703786096084
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 33,
+      "step": 32,
+      "t": 3.2,
+      "position": [
+        0.806018728536,
+        -0.591890031382,
+        0.686695140845,
+        0.400965386804
+      ],
+      "velocity": [
+        0.180398855522,
+        0.245661944699,
+        -2.93638349386,
+        -0.128919938191
+      ],
+      "geometryResidual": 1.11022302463e-16,
+      "tangencyResidual": 3.33066907388e-16,
+      "energy": 2.4929601925,
+      "externalWork": 0,
+      "energyBalance": -0.00703980749849
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 34,
+      "step": 33,
+      "t": 3.3,
+      "position": [
+        0.807449280666,
+        -0.589936995917,
+        0.396857990153,
+        0.321882499463
+      ],
+      "velocity": [
+        -0.164649955875,
+        -0.225357096357,
+        -2.84810793478,
+        -1.43371519813
+      ],
+      "geometryResidual": 0,
+      "tangencyResidual": 0,
+      "energy": 2.49296214298,
+      "externalWork": 0,
+      "energyBalance": -0.00703785702329
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 35,
+      "step": 34,
+      "t": 3.4,
+      "position": [
+        0.769082829058,
+        -0.639149123483,
+        0.117569939627,
+        0.119488441436
+      ],
+      "velocity": [
+        -0.629765723218,
+        -0.757791861494,
+        -2.74989523543,
+        -2.57854496989
+      ],
+      "geometryResidual": 0,
+      "tangencyResidual": 4.4408920985e-16,
+      "energy": 2.49296437866,
+      "externalWork": 0,
+      "energyBalance": -0.00703562133679
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 36,
+      "step": 35,
+      "t": 3.5,
+      "position": [
+        0.676249871511,
+        -0.736672322869,
+        -0.158748520079,
+        -0.186419938919
+      ],
+      "velocity": [
+        -1.2440684291,
+        -1.14202894451,
+        -2.80819112839,
+        -3.51555784914
+      ],
+      "geometryResidual": 0,
+      "tangencyResidual": 0,
+      "energy": 2.49297529717,
+      "externalWork": 0,
+      "energyBalance": -0.00702470282672
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 37,
+      "step": 36,
+      "t": 3.6,
+      "position": [
+        0.518234768416,
+        -0.855238402321,
+        -0.444355718434,
+        -0.58427797232
+      ],
+      "velocity": [
+        -1.93468279939,
+        -1.17232796116,
+        -2.86120263026,
+        -4.46380183087
+      ],
+      "geometryResidual": 0,
+      "tangencyResidual": 8.881784197e-16,
+      "energy": 2.49302319449,
+      "externalWork": 0,
+      "energyBalance": -0.00697680550696
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 38,
+      "step": 37,
+      "t": 3.7,
+      "position": [
+        0.278742756732,
+        -0.960365802999,
+        -0.713895574698,
+        -1.08148204045
+      ],
+      "velocity": [
+        -2.95935031995,
+        -0.858940899129,
+        -2.39806914774,
+        -5.45906073409
+      ],
+      "geometryResidual": 1.11022302463e-16,
+      "tangencyResidual": 1.11022302463e-15,
+      "energy": 2.49327941586,
+      "externalWork": 0,
+      "energyBalance": -0.00672058414139
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 39,
+      "step": 38,
+      "t": 3.8,
+      "position": [
+        -0.115777225153,
+        -0.993275205638,
+        -0.872942169278,
+        -1.64649894019
+      ],
+      "velocity": [
+        -5.31789901206,
+        0.619860022446,
+        -0.213257046903,
+        -5.29703451745
+      ],
+      "geometryResidual": 2.22044604925e-16,
+      "tangencyResidual": 2.22044604925e-16,
+      "energy": 2.48798042792,
+      "externalWork": 0,
+      "energyBalance": -0.0120195720785
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 40,
+      "step": 39,
+      "t": 3.9,
+      "position": [
+        -0.669224212332,
+        -0.743060531604,
+        -0.613819491831,
+        -1.7415245104
+      ],
+      "velocity": [
+        -3.58709526267,
+        3.23065335813,
+        4.1135558321,
+        3.65796213506
+      ],
+      "geometryResidual": 3.33066907388e-16,
+      "tangencyResidual": 0,
+      "energy": 2.42942179252,
+      "externalWork": 0,
+      "energyBalance": -0.0705782074789
+    },
+    {
+      "device": "engine",
+      "kind": "step",
+      "generation": 41,
+      "step": 40,
+      "t": 4,
+      "position": [
+        -0.866262360921,
+        -0.499589353421,
+        -0.237176613594,
+        -1.27692526698
+      ],
+      "velocity": [
+        -0.906434514285,
+        1.57171104025,
+        3.35237891765,
+        5.01830186903
+      ],
+      "geometryResidual": 2.22044604925e-16,
+      "tangencyResidual": 8.881784197e-16,
+      "energy": 2.42924016332,
+      "externalWork": 0,
+      "energyBalance": -0.0707598366762
+    }
+  ],
+  "corrections": [
+    {
+      "step": 1,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 0,
+      "tangencyResidual": 2.77555756156e-17
+    },
+    {
+      "step": 2,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 1.11022302463e-16,
+      "tangencyResidual": 1.90819582357e-17
+    },
+    {
+      "step": 3,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 0,
+      "tangencyResidual": 0
+    },
+    {
+      "step": 4,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 2.22044604925e-16,
+      "tangencyResidual": 2.22044604925e-16
+    },
+    {
+      "step": 5,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 0,
+      "tangencyResidual": 4.4408920985e-16
+    },
+    {
+      "step": 6,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 1.11022302463e-16,
+      "tangencyResidual": 0
+    },
+    {
+      "step": 7,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 2.22044604925e-16,
+      "tangencyResidual": 4.4408920985e-16
+    },
+    {
+      "step": 8,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 1.11022302463e-16,
+      "tangencyResidual": 8.881784197e-16
+    },
+    {
+      "step": 9,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 1.11022302463e-16,
+      "tangencyResidual": 2.22044604925e-16
+    },
+    {
+      "step": 10,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 0,
+      "tangencyResidual": 5.55111512313e-17
+    },
+    {
+      "step": 11,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 0,
+      "tangencyResidual": 4.4408920985e-16
+    },
+    {
+      "step": 12,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 0,
+      "tangencyResidual": 2.22044604925e-16
+    },
+    {
+      "step": 13,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 2.22044604925e-16,
+      "tangencyResidual": 4.4408920985e-16
+    },
+    {
+      "step": 14,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 0,
+      "tangencyResidual": 0
+    },
+    {
+      "step": 15,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 1.11022302463e-16,
+      "tangencyResidual": 2.22044604925e-16
+    },
+    {
+      "step": 16,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 1.11022302463e-16,
+      "tangencyResidual": 1.11022302463e-16
+    },
+    {
+      "step": 17,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 4.4408920985e-16,
+      "tangencyResidual": 0
+    },
+    {
+      "step": 18,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 1.11022302463e-16,
+      "tangencyResidual": 4.4408920985e-16
+    },
+    {
+      "step": 19,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 2.22044604925e-16,
+      "tangencyResidual": 4.4408920985e-16
+    },
+    {
+      "step": 20,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 0,
+      "tangencyResidual": 1.11022302463e-16
+    },
+    {
+      "step": 21,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 1.11022302463e-16,
+      "tangencyResidual": 2.22044604925e-16
+    },
+    {
+      "step": 22,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 1.11022302463e-16,
+      "tangencyResidual": 8.881784197e-16
+    },
+    {
+      "step": 23,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 0,
+      "tangencyResidual": 9.99200722163e-16
+    },
+    {
+      "step": 24,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 1.11022302463e-16,
+      "tangencyResidual": 1.11022302463e-15
+    },
+    {
+      "step": 25,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 0,
+      "tangencyResidual": 1.66533453694e-16
+    },
+    {
+      "step": 26,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 2.22044604925e-16,
+      "tangencyResidual": 1.11022302463e-16
+    },
+    {
+      "step": 27,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 2.22044604925e-16,
+      "tangencyResidual": 2.22044604925e-16
+    },
+    {
+      "step": 28,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 1.11022302463e-16,
+      "tangencyResidual": 4.99600361081e-16
+    },
+    {
+      "step": 29,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 0,
+      "tangencyResidual": 8.881784197e-16
+    },
+    {
+      "step": 30,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 1.11022302463e-16,
+      "tangencyResidual": 8.881784197e-16
+    },
+    {
+      "step": 31,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 1.11022302463e-16,
+      "tangencyResidual": 0
+    },
+    {
+      "step": 32,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 1.11022302463e-16,
+      "tangencyResidual": 3.33066907388e-16
+    },
+    {
+      "step": 33,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 0,
+      "tangencyResidual": 0
+    },
+    {
+      "step": 34,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 0,
+      "tangencyResidual": 4.4408920985e-16
+    },
+    {
+      "step": 35,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 0,
+      "tangencyResidual": 0
+    },
+    {
+      "step": 36,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 0,
+      "tangencyResidual": 8.881784197e-16
+    },
+    {
+      "step": 37,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 1.11022302463e-16,
+      "tangencyResidual": 1.11022302463e-15
+    },
+    {
+      "step": 38,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 2.22044604925e-16,
+      "tangencyResidual": 2.22044604925e-16
+    },
+    {
+      "step": 39,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 3.33066907388e-16,
+      "tangencyResidual": 0
+    },
+    {
+      "step": 40,
+      "method": "rk4-angle",
+      "positionCorrectionNorm": 0,
+      "velocityCorrectionNorm": 0,
+      "iterations": 0,
+      "lambda": [],
+      "positionResidual": 2.22044604925e-16,
+      "tangencyResidual": 8.881784197e-16
+    }
+  ],
+  "journal": [
+    {
+      "generation": 1,
+      "step": 0,
+      "t": 0,
+      "position": [
+        1,
+        0,
+        2,
+        0
+      ],
+      "velocity": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "generalized": {
+        "theta": [
+          0,
+          0
+        ],
+        "omega": [
+          0.9999999999999999,
+          1.0000000000000002
+        ]
+      }
+    },
+    {
+      "generation": 2,
+      "step": 1,
+      "t": 0.1,
+      "position": [
+        0.9986995756495489,
+        0.05098193402972165,
+        1.9937063010997707,
+        0.1507898310560945
+      ],
+      "velocity": [
+        -0.00105765335593529,
+        0.020718671777753706,
+        -0.10081350310950751,
+        1.0152065265972847
+      ],
+      "generalized": {
+        "theta": [
+          0.05100404491437737,
+          0.09997435228061034
+        ],
+        "omega": [
+          0.02074564992608352,
+          0.99947852550398
+        ]
+      }
+    },
+    {
+      "generation": 3,
+      "step": 2,
+      "t": 0.19999999999999998,
+      "position": [
+        0.9999901728030688,
+        0.004433316736768734,
+        1.980125565186469,
+        0.20276287226855996
+      ],
+      "velocity": [
+        0.004200607010351172,
+        -0.9474995764052883,
+        -0.1914604280469569,
+        0.019448112535084605
+      ],
+      "generalized": {
+        "theta": [
+          0.004433331259184697,
+          0.1996533262745082
+        ],
+        "omega": [
+          -0.9475088877617224,
+          0.9865450186316006
+        ]
+      }
+    },
+    {
+      "generation": 4,
+      "step": 3,
+      "t": 0.3,
+      "position": [
+        0.9907981890778841,
+        -0.1353475102097765,
+        1.9484358958520445,
+        0.1526282223864394
+      ],
+      "velocity": [
+        -0.24786950112508205,
+        -1.8145044002784347,
+        -0.4817259942532771,
+        -1.0368354148589505
+      ],
+      "generalized": {
+        "theta": [
+          -0.1357641917029587,
+          0.29211235053113593
+        ],
+        "omega": [
+          -1.8313561937039444,
+          0.8120701387574768
+        ]
+      }
+    },
+    {
+      "generation": 5,
+      "step": 4,
+      "t": 0.39999999999999997,
+      "position": [
+        0.9375902951730525,
+        -0.3477419134894561,
+        1.8779014373230178,
+        -0.007425948614712852
+      ],
+      "velocity": [
+        -0.8762438079468017,
+        -2.3625500943857656,
+        -0.9444257953599994,
+        -2.1741596305938136
+      ],
+      "generalized": {
+        "theta": [
+          -0.3551616310586861,
+          0.34725289872531123
+        ],
+        "omega": [
+          -2.5198107388149813,
+          0.20034907101197197
+        ]
+      }
+    },
+    {
+      "generation": 6,
+      "step": 5,
+      "t": 0.49999999999999994,
+      "position": [
+        0.8067013289294496,
+        -0.5909593606192053,
+        1.7581062607846312,
+        -0.28301674316972447
+      ],
+      "velocity": [
+        -1.761186293307871,
+        -2.404143868395844,
+        -1.459210692404949,
+        -3.3371133884269737
+      ],
+      "generalized": {
+        "theta": [
+          -0.6322475624033047,
+          0.31302980561376575
+        ],
+        "omega": [
+          -2.980215579397043,
+          -0.9806229595761041
+        ]
+      }
+    },
+    {
+      "generation": 7,
+      "step": 6,
+      "t": 0.6,
+      "position": [
+        0.5901441825782343,
+        -0.8072978655794079,
+        1.581238374919648,
+        -0.6741351759583245
+      ],
+      "velocity": [
+        -2.4873575188983548,
+        -1.818287440555246,
+        -2.130269915618545,
+        -4.475994721587069
+      ],
+      "generalized": {
+        "theta": [
+          -0.939558898689588,
+          0.1335594103292264
+        ],
+        "omega": [
+          -3.0810901712382788,
+          -2.6815889968572155
+        ]
+      }
+    },
+    {
+      "generation": 8,
+      "step": 7,
+      "t": 0.7,
+      "position": [
+        0.33997501634662247,
+        -0.9404344678179941,
+        1.3129023581261137,
+        -1.171545669662243
+      ],
+      "velocity": [
+        -2.298600340565269,
+        -0.830963469651635,
+        -3.3811107788693566,
+        -5.38809438664425
+      ],
+      "generalized": {
+        "theta": [
+          -1.2239059954711295,
+          -0.23321965034904657
+        ],
+        "omega": [
+          -2.4441898071840193,
+          -4.683937557616162
+        ]
+      }
+    },
+    {
+      "generation": 9,
+      "step": 8,
+      "t": 0.7999999999999999,
+      "position": [
+        0.17904863011770947,
+        -0.9838402248602014,
+        0.8672487507488601,
+        -1.7093611370076527
+      ],
+      "velocity": [
+        -0.6941863442685086,
+        -0.1263346535819457,
+        -5.752575580741896,
+        -4.924520377045697
+      ],
+      "generalized": {
+        "theta": [
+          -1.3907769571271225,
+          -0.8117910121837746
+        ],
+        "omega": [
+          -0.7055884957002534,
+          -6.97207916654144
+        ]
+      }
+    },
+    {
+      "generation": 10,
+      "step": 9,
+      "t": 0.8999999999999999,
+      "position": [
+        0.1890922997443264,
+        -0.9819593179849162,
+        0.15401370051053948,
+        -1.9813438745374954
+      ],
+      "velocity": [
+        0.17285599943634763,
+        0.0332862450199032,
+        -7.9375892677615845,
+        0.3179645075267863
+      ],
+      "generalized": {
+        "theta": [
+          -1.3805586393221752,
+          -1.605882124098731
+        ],
+        "omega": [
+          0.17603173193678362,
+          -8.115439861483619
+        ]
+      }
+    },
+    {
+      "generation": 11,
+      "step": 10,
+      "t": 0.9999999999999999,
+      "position": [
+        0.08923025033571844,
+        -0.9960110252527454,
+        -0.5750241679284533,
+        -1.743517592325254
+      ],
+      "velocity": [
+        -2.1871968538884596,
+        -0.19594574543634055,
+        -6.419783505278729,
+        3.5652444670895433
+      ],
+      "generalized": {
+        "theta": [
+          -1.481447241086598,
+          -2.297292277212668
+        ],
+        "omega": [
+          -2.1959564687885273,
+          -5.662273534219943
+        ]
+      }
+    },
+    {
+      "generation": 12,
+      "step": 11,
+      "t": 1.1,
+      "position": [
+        -0.2129760786723417,
+        -0.9770574138265123,
+        -1.1338483083713706,
+        -1.3669219243543864
+      ],
+      "velocity": [
+        -3.605718914994633,
+        0.7859639202805359,
+        -4.848841434739207,
+        3.7222583908807616
+      ],
+      "generalized": {
+        "theta": [
+          -1.785416241637267,
+          -2.7411081971450577
+        ],
+        "omega": [
+          -3.690385911789283,
+          -3.1886013888809552
+        ]
+      }
+    },
+    {
+      "generation": 13,
+      "step": 12,
+      "t": 1.2000000000000004,
+      "position": [
+        -0.5795366036488596,
+        -0.8149462099004723,
+        -1.5575204515268464,
+        -1.0236268110347582
+      ],
+      "velocity": [
+        -3.489678021649896,
+        2.4816314548441714,
+        -3.6217952983477644,
+        3.1008004716757664
+      ],
+      "generalized": {
+        "theta": [
+          -2.188956280414959,
+          -2.9313669893550753
+        ],
+        "omega": [
+          -4.2820961423651305,
+          -0.633107610289329
+        ]
+      }
+    },
+    {
+      "generation": 14,
+      "step": 13,
+      "t": 1.3000000000000007,
+      "position": [
+        -0.8714020380145989,
+        -0.49056955484824327,
+        -1.8384155006710015,
+        -0.7452948245826662
+      ],
+      "velocity": [
+        -2.1704978661950602,
+        3.855470127358,
+        -1.8191585694392534,
+        2.521680863821948
+      ],
+      "generalized": {
+        "theta": [
+          -2.6288494133832425,
+          -2.884029062818145
+        ],
+        "omega": [
+          -4.424444698502539,
+          1.3792871713203563
+        ]
+      }
+    },
+    {
+      "generation": 15,
+      "step": 14,
+      "t": 1.400000000000001,
+      "position": [
+        -0.9942320709916882,
+        -0.10725012359703211,
+        -1.9106147177770734,
+        -0.5075535643399416
+      ],
+      "velocity": [
+        -0.37327910178096646,
+        3.4603788040005345,
+        0.1697763324185666,
+        2.2172054372680643
+      ],
+      "generalized": {
+        "theta": [
+          -3.034135849366705,
+          -2.729744702599279
+        ],
+        "omega": [
+          -3.4804538145193904,
+          1.3566094590436069
+        ]
+      }
+    },
+    {
+      "generation": 16,
+      "step": 15,
+      "t": 1.5000000000000013,
+      "position": [
+        -0.9847473891558517,
+        0.17399017084517635,
+        -1.8558989475818364,
+        -0.31702404712817134
+      ],
+      "velocity": [
+        0.3855596073458078,
+        2.1821854352657284,
+        0.7573444988282967,
+        1.5225691232350531
+      ],
+      "generalized": {
+        "theta": [
+          -3.316472858403274,
+          -2.6283390553473565
+        ],
+        "omega": [
+          -2.2159849919849477,
+          0.7571774459343036
+        ]
+      }
+    },
+    {
+      "generation": 17,
+      "step": 16,
+      "t": 1.6000000000000016,
+      "position": [
+        -0.9408708512353222,
+        0.33876546650407013,
+        -1.775946255463587,
+        -0.21137003430732093
+      ],
+      "velocity": [
+        0.41778210882832095,
+        1.160327858741374,
+        0.8066510820779924,
+        0.5700461653233879
+      ],
+      "generalized": {
+        "theta": [
+          -3.487197122737291,
+          -2.559066162624087
+        ],
+        "omega": [
+          -1.2332488111603355,
+          0.7068603510882887
+        ]
+      }
+    },
+    {
+      "generation": 18,
+      "step": 17,
+      "t": 1.700000000000002,
+      "position": [
+        -0.9108437629806981,
+        0.4127513045880798,
+        -1.6973350742494362,
+        -0.20485003713551236
+      ],
+      "velocity": [
+        0.1531216276862995,
+        0.33790294059689896,
+        0.7647806263507726,
+        -0.44102102768075646
+      ],
+      "generalized": {
+        "theta": [
+          -3.567065266766112,
+          -2.475903437644758
+        ],
+        "omega": [
+          -0.3709779375236931,
+          0.9903783514418295
+        ]
+      }
+    },
+    {
+      "generation": 19,
+      "step": 18,
+      "t": 1.8000000000000023,
+      "position": [
+        -0.913435251489452,
+        0.40698407995448843,
+        -1.621849824932626,
+        -0.29881248573092617
+      ],
+      "velocity": [
+        -0.20719480345196914,
+        -0.4650281097472441,
+        0.7543910447328196,
+        -1.4301807636274597
+      ],
+      "generalized": {
+        "theta": [
+          -3.5607425437891016,
+          -2.358045702288402
+        ],
+        "omega": [
+          0.5090980548308892,
+          1.3624121948666208
+        ]
+      }
+    },
+    {
+      "generation": 20,
+      "step": 19,
+      "t": 1.9000000000000026,
+      "position": [
+        -0.9491645780570779,
+        0.314780246778176,
+        -1.544482121212368,
+        -0.48871027762864555
+      ],
+      "velocity": [
+        -0.4689318266123405,
+        -1.4139816074853389,
+        0.8014275986124719,
+        -2.355208951152295
+      ],
+      "generalized": {
+        "theta": [
+          -3.461817775968207,
+          -2.2084571222669163
+        ],
+        "omega": [
+          1.4897117319524638,
+          1.5810509105414252
+        ]
+      }
+    },
+    {
+      "generation": 21,
+      "step": 20,
+      "t": 2.0000000000000027,
+      "position": [
+        -0.9931499753579814,
+        0.11684659364500513,
+        -1.4604010371655196,
+        -0.7672780837844444
+      ],
+      "velocity": [
+        -0.30293652573942037,
+        -2.57484102606528,
+        0.8841806387713151,
+        -3.202220591151401
+      ],
+      "generalized": {
+        "theta": [
+          -3.2587067811059076,
+          -2.0569753209810546
+        ],
+        "omega": [
+          2.592600402710756,
+          1.3427033480868582
+        ]
+      }
+    },
+    {
+      "generation": 22,
+      "step": 21,
+      "t": 2.1000000000000023,
+      "position": [
+        -0.9793829896367133,
+        -0.20201227588998985,
+        -1.36613282932235,
+        -1.1241969436779196
+      ],
+      "velocity": [
+        0.779907223077922,
+        -3.7810962943325355,
+        1.0205622471215343,
+        -3.8820232509600703
+      ],
+      "generalized": {
+        "theta": [
+          -2.938180530198576,
+          -1.9679008898881025
+        ],
+        "omega": [
+          3.8606922259647103,
+          0.2609618576948133
+        ]
+      }
+    },
+    {
+      "generation": 23,
+      "step": 22,
+      "t": 2.200000000000002,
+      "position": [
+        -0.7819332934795342,
+        -0.6233621135008516,
+        -1.2421467298072413,
+        -1.5111704222158824
+      ],
+      "velocity": [
+        3.532776252072224,
+        -4.431445720041094,
+        1.6634761206055515,
+        -3.462456098536838
+      ],
+      "generalized": {
+        "theta": [
+          -2.4685575367268044,
+          -2.049031918459601
+        ],
+        "omega": [
+          5.667293817764878,
+          -2.1055222316765696
+        ]
+      }
+    },
+    {
+      "generation": 24,
+      "step": 23,
+      "t": 2.3000000000000016,
+      "position": [
+        -0.2710879464620709,
+        -0.9625545830148945,
+        -0.9441832855079041,
+        -1.7021103040763808
+      ],
+      "velocity": [
+        5.847354135412746,
+        -1.6468128174514243,
+        4.493730161590019,
+        -0.4148326411733658
+      ],
+      "generalized": {
+        "theta": [
+          -1.8453194485544506,
+          -2.3091825883200765
+        ],
+        "omega": [
+          6.074828626442958,
+          -1.8303204684562062
+        ]
+      }
+    },
+    {
+      "generation": 25,
+      "step": 24,
+      "t": 2.4000000000000012,
+      "position": [
+        0.2617856819877944,
+        -0.9651260315141155,
+        -0.4107750403903526,
+        -1.7051679727000086
+      ],
+      "velocity": [
+        4.590099369061842,
+        1.2450418437439326,
+        5.895663110351089,
+        0.05852680441368596
+      ],
+      "generalized": {
+        "theta": [
+          -1.3059243808566383,
+          -2.308459936942528
+        ],
+        "omega": [
+          4.755958516485947,
+          1.764175337410098
+        ]
+      }
+    },
+    {
+      "generation": 26,
+      "step": 25,
+      "t": 2.500000000000001,
+      "position": [
+        0.6192067502279992,
+        -0.785227992669696,
+        0.2154132881969263,
+        -1.7000781662068498
+      ],
+      "velocity": [
+        2.488886697791364,
+        1.9626598366486936,
+        6.60945176757078,
+        0.1439388228924805
+      ],
+      "generalized": {
+        "theta": [
+          -0.9030642423273947,
+          -1.9864559362746683
+        ],
+        "omega": [
+          3.1696357249432747,
+          4.504087323772117
+        ]
+      }
+    },
+    {
+      "generation": 27,
+      "step": 26,
+      "t": 2.6000000000000005,
+      "position": [
+        0.7625592272055675,
+        -0.6469184067590347,
+        0.8988249092563458,
+        -1.6375907359856243
+      ],
+      "velocity": [
+        0.4315630458682658,
+        0.5087077123009835,
+        6.885976755990206,
+        1.3965038690123475
+      ],
+      "generalized": {
+        "theta": [
+          -0.703536354858868,
+          -1.4341053771444405
+        ],
+        "omega": [
+          0.6671058380149248,
+          6.515185212814869
+        ]
+      }
+    },
+    {
+      "generation": 28,
+      "step": 27,
+      "t": 2.7,
+      "position": [
+        0.7135729668719948,
+        -0.7005809167751424,
+        1.491095607056579,
+        -1.3294358634841537
+      ],
+      "velocity": [
+        -1.1619582524227459,
+        -1.183506398346299,
+        3.9539525437868006,
+        5.1418576463103705
+      ],
+      "generalized": {
+        "theta": [
+          -0.7762112674454344,
+          -0.6800796384480916
+        ],
+        "omega": [
+          -1.658563949716727,
+          8.135279563248504
+        ]
+      }
+    },
+    {
+      "generation": 29,
+      "step": 28,
+      "t": 2.8,
+      "position": [
+        0.6372045190609781,
+        -0.7706947520829941,
+        1.6366869654987648,
+        -0.7385258344335492
+      ],
+      "velocity": [
+        -0.20168495475861223,
+        -0.1667515760960537,
+        -0.39574894230286795,
+        5.862781377107064
+      ],
+      "generalized": {
+        "theta": [
+          -0.8799307464670503,
+          0.032174468511249804
+        ],
+        "omega": [
+          -0.2616923940555045,
+          6.032655175378739
+        ]
+      }
+    },
+    {
+      "generation": 30,
+      "step": 29,
+      "t": 2.8999999999999995,
+      "position": [
+        0.6575474142702371,
+        -0.7534131655250824,
+        1.5034051176645598,
+        -0.22000455516293038
+      ],
+      "velocity": [
+        0.493514592819943,
+        0.43071883962529317,
+        -2.023829383420097,
+        4.422620644416666
+      ],
+      "generalized": {
+        "theta": [
+          -0.8532375089981474,
+          0.5626252369552405
+        ],
+        "omega": [
+          0.6550384508823838,
+          4.719353844946216
+        ]
+      }
+    },
+    {
+      "generation": 31,
+      "step": 30,
+      "t": 2.999999999999999,
+      "position": [
+        0.7171933777849084,
+        -0.696874205909125,
+        1.262927865532766,
+        0.1410839487039699
+      ],
+      "velocity": [
+        0.6285981348992554,
+        0.6469265411388753,
+        -2.6849850222841267,
+        2.8049538804996974
+      ],
+      "generalized": {
+        "theta": [
+          -0.7710298447945959,
+          0.9935309411894309
+        ],
+        "omega": [
+          0.9020252573119732,
+          3.9543539721423704
+        ]
+      }
+    },
+    {
+      "generation": 32,
+      "step": 31,
+      "t": 3.0999999999999988,
+      "position": [
+        0.7733230263455784,
+        -0.6340122214308774,
+        0.9805018015513596,
+        0.34429087838238204
+      ],
+      "velocity": [
+        0.46276881219415367,
+        0.5644524919987649,
+        -2.9153839919918854,
+        1.2798560929511014
+      ],
+      "generalized": {
+        "theta": [
+          -0.6867305332758715,
+          1.3621060463495998
+        ],
+        "omega": [
+          0.7299051919689321,
+          3.4530738018011675
+        ]
+      }
+    },
+    {
+      "generation": 33,
+      "step": 32,
+      "t": 3.1999999999999984,
+      "position": [
+        0.8060187285362297,
+        -0.5918900313815394,
+        0.6866951408445613,
+        0.4009653868040032
+      ],
+      "velocity": [
+        0.18039885552211538,
+        0.24566194469931313,
+        -2.9363834938583677,
+        -0.12891993819135927
+      ],
+      "generalized": {
+        "theta": [
+          -0.6334017250922528,
+          1.6904049014765015
+        ],
+        "omega": [
+          0.3047844125724566,
+          3.139210697038293
+        ]
+      }
+    },
+    {
+      "generation": 34,
+      "step": 33,
+      "t": 3.299999999999998,
+      "position": [
+        0.8074492806663183,
+        -0.5899369959168904,
+        0.3968579901532349,
+        0.32188249946297964
+      ],
+      "velocity": [
+        -0.16464995587525627,
+        -0.2253570963566863,
+        -2.848107934784076,
+        -1.433715198130748
+      ],
+      "generalized": {
+        "theta": [
+          -0.630980810020318,
+          1.993898767583208
+        ],
+        "omega": [
+          -0.27909752569315377,
+          2.9429706126110777
+        ]
+      }
+    },
+    {
+      "generation": 35,
+      "step": 34,
+      "t": 3.3999999999999977,
+      "position": [
+        0.7690828290576665,
+        -0.639149123482663,
+        0.11756993962650542,
+        0.1194884414355658
+      ],
+      "velocity": [
+        -0.6297657232177676,
+        -0.7577918614935031,
+        -2.749895235432975,
+        -2.578544969890519
+      ],
+      "generalized": {
+        "theta": [
+          -0.6933914040723349,
+          2.2803732790640447
+        ],
+        "omega": [
+          -0.98531891866836,
+          2.794654009050725
+        ]
+      }
+    },
+    {
+      "generation": 36,
+      "step": 35,
+      "t": 3.4999999999999973,
+      "position": [
+        0.6762498715109789,
+        -0.7366723228691197,
+        -0.15874852007861862,
+        -0.18641993891900432
+      ],
+      "velocity": [
+        -1.244068429104558,
+        -1.142028944505754,
+        -2.808191128389647,
+        -3.5155578491442325
+      ],
+      "generalized": {
+        "theta": [
+          -0.8281362978438377,
+          2.5589261890027704
+        ],
+        "omega": [
+          -1.6887677064604267,
+          2.8425550618366584
+        ]
+      }
+    },
+    {
+      "generation": 37,
+      "step": 36,
+      "t": 3.599999999999997,
+      "position": [
+        0.5182347684157826,
+        -0.855238402321271,
+        -0.4443557184339275,
+        -0.5842779723200657
+      ],
+      "velocity": [
+        -1.9346827993904616,
+        -1.1723279611612658,
+        -2.861202630260853,
+        -4.463801830867903
+      ],
+      "generalized": {
+        "theta": [
+          -1.0260106927504016,
+          2.867202006481293
+        ],
+        "omega": [
+          -2.2621561358088975,
+          3.4193916464712957
+        ]
+      }
+    },
+    {
+      "generation": 38,
+      "step": 37,
+      "t": 3.6999999999999966,
+      "position": [
+        0.27874275673236265,
+        -0.9603658029986506,
+        -0.7138955746981204,
+        -1.081482040452208
+      ],
+      "velocity": [
+        -2.9593503199537268,
+        -0.8589408991293085,
+        -2.398069147744014,
+        -5.459060734087328
+      ],
+      "generalized": {
+        "theta": [
+          -1.2883115963372718,
+          3.2630069748521917
+        ],
+        "omega": [
+          -3.081482400470152,
+          4.63423554108456
+        ]
+      }
+    },
+    {
+      "generation": 39,
+      "step": 38,
+      "t": 3.7999999999999963,
+      "position": [
+        -0.11577722515319978,
+        -0.9932752056383092,
+        -0.8729421692783349,
+        -1.64649894019484
+      ],
+      "velocity": [
+        -5.317899012064477,
+        0.6198600224457484,
+        -0.21325704690332614,
+        -5.297034517453392
+      ],
+      "generalized": {
+        "theta": [
+          -1.6868337780800289,
+          3.853426950583838
+        ],
+        "omega": [
+          -5.353902908154273,
+          7.814538411753605
+        ]
+      }
+    },
+    {
+      "generation": 40,
+      "step": 39,
+      "t": 3.899999999999996,
+      "position": [
+        -0.6692242123323144,
+        -0.7430605316043865,
+        -0.6138194918305407,
+        -1.7415245103968715
+      ],
+      "velocity": [
+        -3.587095262666885,
+        3.2306533581268355,
+        4.113555832095873,
+        3.657962135057366
+      ],
+      "generalized": {
+        "theta": [
+          -2.303960579038014,
+          4.767822085935807
+        ],
+        "omega": [
+          -4.827460361704009,
+          7.712497654723322
+        ]
+      }
+    },
+    {
+      "generation": 41,
+      "step": 40,
+      "t": 3.9999999999999956,
+      "position": [
+        -0.866262360920925,
+        -0.49958935342109234,
+        -0.23717661359386033,
+        -1.2769252669809563
+      ],
+      "velocity": [
+        -0.9064345142848987,
+        1.571711040252719,
+        3.3523789176482386,
+        5.018301869029436
+      ],
+      "generalized": {
+        "theta": [
+          -2.6184679869468104,
+          5.392765495504685
+        ],
+        "omega": [
+          -1.8143591493249578,
+          5.478729797044374
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "steps": 40,
+    "maxGeometryResidual": 4.4408920985e-16,
+    "maxTangencyResidual": 1.11022302463e-15,
+    "maxEnergyDrift": 0.07075983668000019,
+    "maxEnergyWorkImbalance": 0.0707598366762,
+    "finalPosition": [
+      -0.866262360921,
+      -0.499589353421,
+      -0.237176613594,
+      -1.27692526698
+    ],
+    "finalVelocity": [
+      -0.906434514285,
+      1.57171104025,
+      3.35237891765,
+      5.01830186903
+    ],
+    "contract": {
+      "geometry": 0.001,
+      "tangency": 0.001,
+      "drift": {
+        "value": 0.02,
+        "steps": 40
+      }
+    },
+    "satisfied": {
+      "geometry": true,
+      "tangency": true,
+      "drift": false,
+      "phaseError": null,
+      "all": false
+    }
+  },
+  "fingerprint": "da9607f4ffc9db2ea0c4e303d0ee17655590845fc5af8cc59fa2fbda6e6d8eb0"
+}
