@@ -4,7 +4,7 @@ fixtures/program.txt 保存源声明或示例规程。fixtures/records.json 保�
 
 ## 交换约定
 
-model circle 已知可换角坐标。host 可以用局部坐标或笛卡尔约束；energy 为 0.5*v·v。回执 step 的 position 与 velocity 需属于同一代同一步。
+model circle 可用角或笛卡尔坐标。energy 为 0.5*v·v。该样例无外功，保持圆周运动方向，并与恒定角速度参照在 20 步末误差不超过 0.005 弧度。position 和 velocity 必须属于同一代同一步。
 
 ## 读取资料
 

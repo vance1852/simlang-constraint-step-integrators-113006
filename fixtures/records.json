@@ -13,6 +13,7 @@
     "geometry": 0.001,
     "tangency": 0.001,
     "drift": 0.01,
+    "phaseError": 0.005,
     "steps": 20
   },
   "events": [
